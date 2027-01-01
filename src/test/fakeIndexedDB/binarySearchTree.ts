@@ -312,6 +312,7 @@ describe("binarySearchTree", () => {
             for (const record of records) {
                 tree.put(record);
             }
+            // this test fails if you omit the `cmpKeys(key, startRecordOpen.key) === 0` check
             assertRecordsEqual(
                 tree.getRecords(FDBKeyRange.only("b"), false, {
                     key: "a",
@@ -325,6 +326,25 @@ describe("binarySearchTree", () => {
                     value: 2,
                 }),
                 [{ key: "c", value: 1 }],
+            );
+        });
+
+        it("Is not fooled by key comparisons that are not equal but values that match", () => {
+            const tree = new BinarySearchTree(false);
+            const records = [
+                { key: "a", value: 3 },
+                { key: "b", value: 2 },
+            ];
+            for (const record of records) {
+                tree.put(record);
+            }
+            // this test fails if you omit the `lowerComparison === 0` check
+            assertRecordsEqual(
+                tree.getRecords(FDBKeyRange.only("b"), false, {
+                    key: "a",
+                    value: 2,
+                }),
+                [{ key: "b", value: 2 }],
             );
         });
     });
