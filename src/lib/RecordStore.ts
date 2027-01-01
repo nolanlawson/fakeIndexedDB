@@ -60,7 +60,11 @@ class RecordStore {
         return deletedRecords;
     }
 
-    public values(range?: FDBKeyRange, direction: FDBCursorDirection = "next", startObjectOpen?: Record) {
+    public values(
+        range?: FDBKeyRange,
+        direction: FDBCursorDirection = "next",
+        startObjectOpen?: Record,
+    ) {
         const descending = direction === "prev" || direction === "prevunique";
         const records = range
             ? this.records.getRecords(range, descending, startObjectOpen)
